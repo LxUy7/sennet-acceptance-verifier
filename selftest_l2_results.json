@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "case": "manifest_accepts_exact_members",
+      "ok": true
+    },
+    {
+      "case": "manifest_rejects_changed_member",
+      "ok": true
+    },
+    {
+      "case": "manifest_rejects_extra_member",
+      "ok": true
+    },
+    {
+      "case": "sennet_l1_accepts_registered_bytes",
+      "ok": true
+    },
+    {
+      "case": "sennet_l1_rejects_changed_bytes",
+      "ok": true
+    },
+    {
+      "case": "hubmap_upstream_accepts_registered_json",
+      "ok": true
+    },
+    {
+      "case": "hubmap_upstream_rejects_wrong_sha",
+      "ok": true
+    },
+    {
+      "case": "stability_accepts_complete_evidence",
+      "ok": true
+    },
+    {
+      "case": "stability_rejects_incomplete_evidence",
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "passed": 9,
+  "schema": "ptkb/l2-batch-selftest/1",
+  "total": 9
+}

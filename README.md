@@ -1,3 +1,39 @@
+# SenNet / HuBMAP acceptance verifiers
+
+This repository holds frozen verifiers used in PathTrove acceptance records.
+The paper-line verifier below is independent of the L2 batch verifier added for
+the 2026-11-30 L2 storage acceptance.
+
+## L2 batch verifier (2026-11-30)
+
+`verify_l2_batch.py` checks the six SenNet L2 subset products under
+`PTS-000023` and the HuBMAP Histology L2 product under `PTS-000006`:
+
+- every registered manifest member exists and hashes to its registered sha256,
+  with no missing or extra member;
+- the independent `verify_sennet_layers.py` / `verify_hubmap_layers.py` code
+  paths re-read the L1 response bytes through each locator and pass with zero
+  schema errors (L2-1 disposition, L2-2 value fidelity, L2-7 evidence);
+- the frozen `stability_and_mutation_checks.json` evidence shows two byte-stable
+  rebuilds, a synthetic next snapshot, and detected raw-value, omission and
+  unit-conversion corruptions (L2-3);
+- the SenNet L1 API manifest's 3,024 members and the 53 HuBMAP L1 direct
+  upstream files match their registered bytes.
+
+It deliberately does **not** cover L2-4 group synonymy, L2-5 definition versus
+value, L2-6 blind classification, L2-8 download execution, or any semantic
+adjudication.  `formal_acceptance` remains false.
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 selftest_l2.py --output selftest_l2_results.json
+python3 verify_l2_batch.py --case case.json --output result.json
+```
+
+`case.json` names the local L1 runs, L2 product directories, registered
+manifests and frozen stability evidence.  Exit status is 0 only when every
+check passes.
+
 # SenNet R4-7 paper-line verifier
 
 Checks storage identity and attribution of the frozen SenNet R4-7 paper scope
