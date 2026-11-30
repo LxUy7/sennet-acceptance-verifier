@@ -1,0 +1,71 @@
+{
+  "files_checked": 5,
+  "inputs": [
+    "100165f5178a3b1c388708aa4b821907bfc5eb87cf2356061a1af224a2e65171",
+    "1eba11b2603a946618ed79848f7f193ad1d6778d1a3f3904df9040286743ceb0",
+    "623be6943ec0317ecb7523e43cccf806cc5ea395cc7b622ade46d7252fed6707",
+    "688052618bb9612e8867b778f04c0fbcb1231c7d482c9c3a3c371f1bea1237b6",
+    "6dc8b33e4c713da6dc13b22147173f27c80b734ad604178d47f56df0f3e0b4c3"
+  ],
+  "object_id": "PTS-000023",
+  "ok": true,
+  "rows": [
+    {
+      "actual_sha256": "6dc8b33e4c713da6dc13b22147173f27c80b734ad604178d47f56df0f3e0b4c3",
+      "exists": true,
+      "expected_sha256": "6dc8b33e4c713da6dc13b22147173f27c80b734ad604178d47f56df0f3e0b4c3",
+      "failures": [],
+      "kind": "fulltext",
+      "ok": true,
+      "paper": "SenNet Portal: Build, Optimization and Usage",
+      "path": "/var/tmp/pt_cache/PTS/runs/20261130_sennet_r4_7/fulltext/2026.02.06.704469.full.pdf"
+    },
+    {
+      "actual_sha256": "688052618bb9612e8867b778f04c0fbcb1231c7d482c9c3a3c371f1bea1237b6",
+      "exists": true,
+      "expected_sha256": "688052618bb9612e8867b778f04c0fbcb1231c7d482c9c3a3c371f1bea1237b6",
+      "failures": [],
+      "kind": "fulltext",
+      "ok": true,
+      "paper": "The Common Fund Data Ecosystem (CFDE)",
+      "path": "/var/tmp/pt_cache/PTS/runs/20261130_sennet_r4_7/fulltext/CFDE_2026.04.10.717672v2.html"
+    },
+    {
+      "actual_sha256": "623be6943ec0317ecb7523e43cccf806cc5ea395cc7b622ade46d7252fed6707",
+      "exists": true,
+      "expected_sha256": "623be6943ec0317ecb7523e43cccf806cc5ea395cc7b622ade46d7252fed6707",
+      "failures": [],
+      "kind": "fulltext",
+      "ok": true,
+      "paper": "Advancing biological understanding of cellular senescence with computational multiomics",
+      "path": "/var/tmp/pt_cache/PTS/runs/20261130_sennet_r4_7/fulltext/PMC12916282.xml"
+    },
+    {
+      "actual_sha256": "1eba11b2603a946618ed79848f7f193ad1d6778d1a3f3904df9040286743ceb0",
+      "exists": true,
+      "expected_sha256": "1eba11b2603a946618ed79848f7f193ad1d6778d1a3f3904df9040286743ceb0",
+      "failures": [],
+      "kind": "supplement",
+      "ok": true,
+      "pages": 7,
+      "paper": "Advancing biological understanding of cellular senescence with computational multiomics",
+      "path": "/var/tmp/pt_cache/PTS/runs/20261130_sennet_r4_7/supplements/41588_2025_2314_MOESM1_ESM.pdf"
+    },
+    {
+      "actual_sha256": "100165f5178a3b1c388708aa4b821907bfc5eb87cf2356061a1af224a2e65171",
+      "exists": true,
+      "expected_sha256": "100165f5178a3b1c388708aa4b821907bfc5eb87cf2356061a1af224a2e65171",
+      "failures": [],
+      "first_cell": "Table S1. Details of Organ-Specific Omics Considerations",
+      "kind": "supplement",
+      "ok": true,
+      "paper": "Advancing biological understanding of cellular senescence with computational multiomics",
+      "path": "/var/tmp/pt_cache/PTS/runs/20261130_sennet_r4_7/supplements/41588_2025_2314_MOESM2_ESM.xlsx",
+      "sheets": [
+        "Table S1"
+      ]
+    }
+  ],
+  "scope_id": "sennet-r4-7-20261130",
+  "scope_sha256": "e411bed36b1e49c39fa0321285c528e12a9a56cd6a90414ec31db860033b2784"
+}

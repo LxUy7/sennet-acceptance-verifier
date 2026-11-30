@@ -1,0 +1,63 @@
+{
+  "cases": [
+    {
+      "actual_ok": true,
+      "case": "clean",
+      "expected_ok": true,
+      "failures": []
+    },
+    {
+      "actual_ok": false,
+      "case": "tampered_supplement_byte",
+      "expected_ok": false,
+      "failures": [
+        "sha256_mismatch"
+      ]
+    },
+    {
+      "actual_ok": false,
+      "case": "wrong_supplement_filename",
+      "expected_ok": false,
+      "failures": [
+        "filename_article_token_mismatch"
+      ]
+    },
+    {
+      "actual_ok": false,
+      "case": "wrong_xlsx_sheet",
+      "expected_ok": false,
+      "failures": [
+        "sha256_mismatch",
+        "table_s1_sheet_missing",
+        "table_s1_title_missing"
+      ]
+    },
+    {
+      "actual_ok": false,
+      "case": "pdf_without_reporting_summary",
+      "expected_ok": false,
+      "failures": [
+        "reporting_summary_marker_missing"
+      ]
+    },
+    {
+      "actual_ok": false,
+      "case": "fulltext_identity_mismatch",
+      "expected_ok": false,
+      "failures": [
+        "identity_text_not_found"
+      ]
+    },
+    {
+      "actual_ok": false,
+      "case": "missing_supplement",
+      "expected_ok": false,
+      "failures": [
+        "file_missing",
+        "supplement_count_mismatch"
+      ]
+    }
+  ],
+  "passed": true,
+  "selftest": "sennet-paper-line-selftest/1"
+}

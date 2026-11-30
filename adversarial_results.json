@@ -1,0 +1,74 @@
+{
+  "adversarial": "sennet-paper-line-adversarial/1",
+  "cases": [
+    {
+      "actual_ok": false,
+      "agrees": true,
+      "case": "host_suffix_spoof",
+      "expected_ok": false,
+      "failures": [
+        "unexpected_supplement_host"
+      ],
+      "residual_risk": null
+    },
+    {
+      "actual_ok": false,
+      "agrees": true,
+      "case": "doi_in_query_only",
+      "expected_ok": false,
+      "failures": [
+        "url_doi_mismatch"
+      ],
+      "residual_risk": null
+    },
+    {
+      "actual_ok": false,
+      "agrees": true,
+      "case": "sheet_table_s10",
+      "expected_ok": false,
+      "failures": [
+        "table_s1_sheet_missing"
+      ],
+      "residual_risk": null
+    },
+    {
+      "actual_ok": false,
+      "agrees": true,
+      "case": "filename_token_embedded",
+      "expected_ok": false,
+      "failures": [
+        "filename_article_token_mismatch"
+      ],
+      "residual_risk": null
+    },
+    {
+      "actual_ok": false,
+      "agrees": true,
+      "case": "duplicate_path",
+      "expected_ok": false,
+      "failures": [
+        "duplicate_supplement_path"
+      ],
+      "residual_risk": null
+    },
+    {
+      "actual_ok": false,
+      "agrees": true,
+      "case": "same_size_xlsx_corruption",
+      "expected_ok": false,
+      "failures": [
+        "xlsx_unreadable:BadZipFile"
+      ],
+      "residual_risk": null
+    },
+    {
+      "actual_ok": true,
+      "agrees": true,
+      "case": "wrong_paper_same_filename",
+      "expected_ok": true,
+      "failures": [],
+      "residual_risk": "Verifier accepts a same-named Reporting Summary from another paper; identity still rests on the frozen scope URL plus sha256, which this case had to rewrite. Scope sha256 is recorded in the acceptance record."
+    }
+  ],
+  "passed": true
+}
