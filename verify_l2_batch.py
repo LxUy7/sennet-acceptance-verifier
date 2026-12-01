@@ -214,7 +214,11 @@ def main():
         results['checks_passed'] = sum(checks)
         results['checks_total'] = len(checks)
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(results, ensure_ascii=False, indent=2, sort_keys=True) + '\n')
+        payload = json.dumps(results, ensure_ascii=False, indent=2, sort_keys=True) + '\n'
+        # The temporary directory name is random; canonicalize it so repeated runs
+        # of the same inputs produce byte-identical output (验-19 determinism check).
+        payload = payload.replace(str(tmp), '${TMPDIR}')
+        args.output.write_text(payload)
         print(json.dumps({'ok': results['ok'], 'checks': f'{results["checks_passed"]}/{results["checks_total"]}'}))
         return 0 if results['ok'] else 1
 

@@ -256,6 +256,10 @@ def check_l2_4(base, groups):
                    if r.get('verdict') not in (True, False, 'insufficient')]
     insufficient = [g['group_key_sha256'] for g in multi
                     if review.get(g['group_key_sha256'], {}).get('verdict') == 'insufficient']
+    # A "not synonymous" verdict that carries synonym pairs contradicts its own
+    # evidence field (验-19 s20).
+    contradictory_evidence = [r['group_key_sha256'] for r in review_rows
+                              if r.get('verdict') is False and r.get('synonym_pairs')]
     # The builder declares no synonymy.  A same-definition judgment is not a
     # failure; an unreviewed or malformed judgment is.
     recorded = sum(1 for g in multi if g['group_key_sha256'] in review)
@@ -266,9 +270,10 @@ def check_l2_4(base, groups):
         'missing_review': missing,
         'bad_verdict': bad_verdict,
         'insufficient': insufficient,
+        'contradictory_evidence': contradictory_evidence,
         'verdict_counts': dict(Counter(review[g['group_key_sha256']]['verdict'] for g in multi
                                        if g['group_key_sha256'] in review)),
-        'ok': not missing and not bad_verdict,
+        'ok': not missing and not bad_verdict and not contradictory_evidence,
     }
 
 
@@ -338,6 +343,9 @@ def check_l2_6(base, blind, concept_ids):
     adj_ok = False
     adj_missing = []
     adj_bad = []
+    adj_inconsistent = []
+    adj_estimate = None
+    adj_estimate_ok = False
     adj_path = Path(base) / 'l2_6_adjudication.json'
     if adj_path.exists():
         adj = load(adj_path)
@@ -350,12 +358,22 @@ def check_l2_6(base, blind, concept_ids):
         adj_missing = sorted(need - have)
         allowed = {r.get('category') for r in rows if r.get('category') in ADJ_CATEGORIES}
         adj_bad = sorted({r.get('category') for r in rows if r.get('category') not in ADJ_CATEGORIES})
-        # Every genuine miss category must be counted in the estimate.
+        # The adjudication must agree with the review pick it is adjudicating,
+        # otherwise the two evidence files can contradict each other (验-19 s09/s10).
+        adj_inconsistent = sorted(
+            r.get('case_id') for r in rows
+            if r.get('case_id') in need and r.get('case_id') in review
+            and r.get('picked_concept_id') != review[r.get('case_id')].get('picked_concept_id'))
+        # Every genuine miss category must be counted in the estimate, and the
+        # headline estimate must equal that basis (验-19 s14).
         genuine = sum(1 for r in rows if r.get('category') == 'genuine_miss_assigned_concept_wrong')
         basis = adj.get('estimate_basis') or {}
         counted = basis.get('genuine_miss_count')
-        adj_ok = (not adj_missing and not adj_bad and isinstance(counted, int)
-                  and counted == genuine)
+        adj_estimate = adj.get('estimated_missed_fields')
+        adj_estimate_ok = (isinstance(adj_estimate, int) and isinstance(counted, int)
+                           and adj_estimate == counted)
+        adj_ok = (not adj_missing and not adj_bad and not adj_inconsistent
+                  and adj_estimate_ok and isinstance(counted, int) and counted == genuine)
     facet_total = sum(1 for cid in expected if not cid.startswith('srcfield:'))
     facet_match = status['match']
     return {
@@ -375,6 +393,9 @@ def check_l2_6(base, blind, concept_ids):
         'adjudication': adjudication,
         'adjudication_missing_cases': adj_missing,
         'adjudication_bad_categories': adj_bad,
+        'adjudication_inconsistent_picks': adj_inconsistent,
+        'adjudication_estimate': adj_estimate,
+        'adjudication_estimate_ok': adj_estimate_ok,
         'ok': (not missing and not extra and not bad_pick and adj_ok),
     }
 
@@ -548,7 +569,8 @@ def self_test():
                 'l2_6_adjudication.json': {
                     'schema': 'x', 'estimated_missed_fields': 0,
                     'estimate_basis': {'genuine_miss_count': 0},
-                    'cases': [{'case_id': ckeys[1], 'category': 'model_error_assignment_defensible'}],
+                    'cases': [{'case_id': ckeys[1], 'category': 'model_error_assignment_defensible',
+                              'picked_concept_id': 'C1'}],
                     'formal_acceptance': False},
                 'l2_8_results.json': {
                     'chosen': {'dataset_uuid': 'u', 'rel_path': 'r', 'declared_size': 3,
