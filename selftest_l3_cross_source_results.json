@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "actual": true,
+      "case": "clean_passes",
+      "expected": true
+    },
+    {
+      "actual": false,
+      "case": "member_bytes_detected",
+      "expected": false
+    },
+    {
+      "actual": false,
+      "case": "concept_status_detected",
+      "expected": false
+    },
+    {
+      "actual": false,
+      "case": "dangling_mapping_detected",
+      "expected": false
+    }
+  ],
+  "formal_acceptance": false,
+  "ok": true,
+  "passed": 4,
+  "schema": "ptkb/l3-cross-source-selftest/1",
+  "total": 4
+}
