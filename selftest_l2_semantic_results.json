@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "actual_ok": true,
+      "case": "baseline",
+      "expected_ok": true,
+      "failed_checks": [],
+      "pass": true
+    },
+    {
+      "actual_ok": false,
+      "case": "mismatch_without_adjudication",
+      "expected_ok": false,
+      "failed_checks": [
+        "l2_6"
+      ],
+      "pass": true
+    },
+    {
+      "actual_ok": false,
+      "case": "download_size_mismatch",
+      "expected_ok": false,
+      "failed_checks": [
+        "l2_8"
+      ],
+      "pass": true
+    },
+    {
+      "actual_ok": false,
+      "case": "count_mismatch",
+      "expected_ok": false,
+      "failed_checks": [
+        "counts_agree"
+      ],
+      "pass": true
+    },
+    {
+      "actual_ok": false,
+      "case": "missing_l2_4_review",
+      "expected_ok": false,
+      "failed_checks": [
+        "l2_4"
+      ],
+      "pass": true
+    }
+  ],
+  "formal_acceptance": false,
+  "ok": true,
+  "passed": 5,
+  "schema": "ptkb/l2-semantic-selftest/1",
+  "total": 5
+}
