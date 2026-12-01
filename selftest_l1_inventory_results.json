@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "actual": true,
+      "case": "clean_passes",
+      "expected": true
+    },
+    {
+      "actual": false,
+      "case": "settlement_outcome_detected",
+      "expected": false
+    },
+    {
+      "actual": false,
+      "case": "member_bytes_detected",
+      "expected": false
+    },
+    {
+      "actual": false,
+      "case": "summary_counter_detected",
+      "expected": false
+    }
+  ],
+  "formal_acceptance": false,
+  "ok": true,
+  "passed": 4,
+  "schema": "ptkb/l1-inventory-selftest/1",
+  "total": 4
+}
